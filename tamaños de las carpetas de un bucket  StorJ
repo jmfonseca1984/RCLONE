@@ -1,0 +1,14 @@
+CMD: 
+rclone ncdu FS2StorJ_S3:deprecated-vm
+FS2StorJ_S3: Nombre de la conexión hacia StorJ
+deprecated-vm: Nombre del bucket a revisar
+
+PowerShell
+rclone lsd FS2StorJ_S3:deprecated-vm | ForEach-Object {
+    $dir = ($_ -split '\s+')[-1]
+    $size = (rclone size "FS2StorJ_S3:deprecated-vm/$dir" --json | ConvertFrom-Json).bytes
+    [PSCustomObject]@{
+        Carpeta = $dir
+        TamañoGB = [math]::Round($size/1GB,2)
+    }
+} | Format-Table -AutoSize
