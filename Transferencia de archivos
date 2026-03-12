@@ -1,0 +1,32 @@
+#Donde: FS2StorJ_S3 nombre de la conexion en el equipo donde se configuro rclone
+        e2026-02-28 nombre del bucket en storj
+
+rclone copy "Origen" FS2StorJ_S3:e2026-02-28  ^
+ --exclude "$RECYCLE.BIN/**" ^
+ --bind 192.168.XXX.XX ^
+ --transfers 256 ^
+ --checkers 256 ^
+ --s3-chunk-size 32M ^
+ --s3-upload-concurrency 64 ^
+ --buffer-size 1G ^
+ --multi-thread-streams 32 ^
+ --multi-thread-cutoff 32M ^
+ --fast-list ^
+ --disable-http2 ^
+ --no-traverse ^
+ --timeout 5m ^
+ --contimeout 30s ^
+ --low-level-retries 50 ^
+ --retries 10 ^
+ --retries-sleep 10s ^
+ -P
+
+Parámetro	Función
+--transfers xx	Subidas simultáneas. Por defecto rclone solo usa 4.
+--checkers xx	Paralelismo para verificar archivos.
+--multi-thread-streams xx	Divide cada archivo grande en 8 hilos paralelos.
+--multi-thread-cutoff 50M	Activa multihilo solo en archivos mayores a 50 MB.
+--buffer-size 32M	Acelera lectura local.
+--s3-upload-concurrency 16	Paralelismo interno del backend StorJ S3.
+--s3-chunk-size 16M	Tamaño de chunk recomendado para StorJ para velocidad.
+--bind 192.168.xxx.xx	Fuerza salida por la interfaz (IP de la tarjeta de red deseada).
